@@ -1,0 +1,32 @@
+DECLARE vietINTEGER INTEGER 0
+DECLARE vietCHARACTER CHARACTER 'sd'
+DECLARE vietDECIMAL DECIMAL 0
+DECLARE vietBOOLEAN BOOLEAN true
+DECLARE vietDATE DATE 0
+
+CAST('100' AS INTEGER)
+
+SET OutputRoot.JSON.Data.Name = 'Viet'
+
+-- 1. Khai báo biến để hứng dữ liệu và tính toán
+DECLARE dAmount DECIMAL;
+DECLARE dFee DECIMAL;
+DECLARE dTotal DECIMAL;
+
+-- 2. Gán giá trị từ Input vào biến (Dùng SET)
+SET dAmount = InputRoot.JSON.Data.payment.amount;
+
+-- 3. Logic điều kiện (Dùng IF)
+IF dAmount > 10000 THEN
+    SET dFee = 100;
+ELSE
+    SET dFee = 0;
+END IF;
+
+-- 4. Tính toán
+SET dTotal = dAmount + dFee;
+
+-- 5. Tạo đầu ra (Xây dựng cây OutputRoot)
+SET OutputRoot.JSON.Data.Response.Fee = dFee;
+SET OutputRoot.JSON.Data.Response.Total = dTotal;
+SET OutputRoot.JSON.Data.Response.Message = 'Success';
